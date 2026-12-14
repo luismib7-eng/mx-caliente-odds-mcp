@@ -1,0 +1,9 @@
+apify==4.3.0
+fastmcp==4.2.9
+mcp==2.3.0
+httpx==0.29.0
+pydantic==2.14.4
+lxml==6.1.3
+uvicorn==0.56.0
+pyjwt>=2.12.0
+curl_cffi==0.17.1
