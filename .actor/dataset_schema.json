@@ -1,0 +1,193 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "event_id": {
+                "type": "string",
+                "description": "Caliente event id"
+            },
+            "event_name": {
+                "type": "string",
+                "description": "Match"
+            },
+            "sport": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Sport"
+            },
+            "competition": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Competition"
+            },
+            "start_time": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Kick-off (ISO 8601, UTC-6)"
+            },
+            "is_live": {
+                "type": "boolean",
+                "description": "In play"
+            },
+            "market_id": {
+                "type": "string",
+                "description": "Market id"
+            },
+            "market_name": {
+                "type": "string",
+                "description": "Market"
+            },
+            "selection_id": {
+                "type": "string",
+                "description": "Outcome id"
+            },
+            "selection": {
+                "type": "string",
+                "description": "Outcome"
+            },
+            "line": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Handicap / total line"
+            },
+            "odds_decimal": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "Decimal odds"
+            },
+            "odds_american": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "American odds"
+            },
+            "implied_probability": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "Implied probability (1/odds)"
+            },
+            "fair_probability": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "No-vig fair probability"
+            },
+            "overround_pct": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "Bookmaker margin %"
+            },
+            "event_url": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Event URL"
+            },
+            "checked_at": {
+                "type": "string",
+                "description": "Read at (ISO 8601, UTC-6)"
+            }
+        },
+        "required": [
+            "event_id",
+            "event_name",
+            "market_id",
+            "market_name",
+            "selection_id",
+            "selection",
+            "checked_at"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "Odds",
+            "transformation": {
+                "fields": [
+                    "start_time",
+                    "competition",
+                    "event_name",
+                    "market_name",
+                    "selection",
+                    "line",
+                    "odds_decimal",
+                    "odds_american",
+                    "implied_probability",
+                    "fair_probability",
+                    "overround_pct",
+                    "is_live",
+                    "event_url"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "start_time": {
+                        "label": "Kick-off",
+                        "format": "date"
+                    },
+                    "competition": {
+                        "label": "Competition"
+                    },
+                    "event_name": {
+                        "label": "Match"
+                    },
+                    "market_name": {
+                        "label": "Market"
+                    },
+                    "selection": {
+                        "label": "Outcome"
+                    },
+                    "line": {
+                        "label": "Line"
+                    },
+                    "odds_decimal": {
+                        "label": "Decimal",
+                        "format": "number"
+                    },
+                    "odds_american": {
+                        "label": "American"
+                    },
+                    "implied_probability": {
+                        "label": "Implied prob.",
+                        "format": "number"
+                    },
+                    "fair_probability": {
+                        "label": "Fair prob.",
+                        "format": "number"
+                    },
+                    "overround_pct": {
+                        "label": "Margin %",
+                        "format": "number"
+                    },
+                    "is_live": {
+                        "label": "Live",
+                        "format": "boolean"
+                    },
+                    "event_url": {
+                        "label": "Link",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}

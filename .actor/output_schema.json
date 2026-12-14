@@ -1,0 +1,12 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Caliente.mx odds",
+    "properties": {
+        "odds": {
+            "type": "string",
+            "title": "Odds (dataset)",
+            "description": "One row per outcome: match, market, line, odds, implied and fair probability, margin.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

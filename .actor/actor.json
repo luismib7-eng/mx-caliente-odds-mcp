@@ -1,1 +1,22 @@
-
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "mexico-caliente-odds-mcp",
+    "title": "Caliente.mx Odds MCP - Mexico Sportsbook Momios & Fair Odds",
+    "description": "MCP server and scraper for AI agents over the public odds (momios) of Caliente.mx, Mexico's biggest sportsbook: Liga MX, NFL, NBA, MLB, Premier League, boxing, UFC. Implied probability, margin, no-vig fair odds and line movement.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": true,
+    "webServerMcpPath": "/mcp",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "meta": {
+        "generatedBy": "Claude Code with Claude Opus 5.5"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

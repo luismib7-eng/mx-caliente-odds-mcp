@@ -1,0 +1,106 @@
+{
+    "title": "Caliente.mx odds - batch run input",
+    "description": "Used for normal (non-MCP) runs that export Caliente.mx (Mexico sportsbook) odds to the dataset, one row per outcome. MCP clients connect to the Standby URL /mcp and pass arguments per tool call instead. With no input, the run exports the main lines of every NFL, NBA and Premier League match currently listed.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "mode": {
+            "title": "Mode",
+            "type": "string",
+            "editor": "select",
+            "default": "competitions",
+            "description": "competitions = main lines of every match in the listed Mexico sportsbook competitions; events = all markets of specific matches; search = matches found by team or player name.",
+            "enum": [
+                "competitions",
+                "events",
+                "search"
+            ],
+            "enumTitles": [
+                "Competitions (main lines)",
+                "Events (all markets)",
+                "Search by team"
+            ]
+        },
+        "competitions": {
+            "title": "Competitions",
+            "type": "array",
+            "editor": "stringList",
+            "prefill": [
+                "NFL",
+                "NBA",
+                "Premier League"
+            ],
+            "description": "Caliente.mx competitions by name (e.g. 'Liga MX', 'NFL', 'NBA', 'MLB', 'Champions League', 'La Liga'), numeric id or URL. Names are matched against the Mexico sportsbook menu; unknown or closed competitions are skipped."
+        },
+        "marketView": {
+            "title": "Market view code",
+            "type": "string",
+            "editor": "textfield",
+            "description": "Optional list view for competitions mode, e.g. DBLC (double chance), BTSC (both teams to score), HCTG (total goals). Default: the match result / US game lines."
+        },
+        "liveOnly": {
+            "title": "Live matches only",
+            "type": "boolean",
+            "default": false,
+            "description": "Competitions mode: keep only matches being played now (in-play odds)."
+        },
+        "events": {
+            "title": "Event ids or URLs",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Caliente.mx event ids (e.g. 34297412) or event URLs, for events mode."
+        },
+        "marketGroup": {
+            "title": "Market group code",
+            "type": "string",
+            "editor": "textfield",
+            "description": "Events mode: market tab such as TOPFT (main), TMWIN (result), GLSCR (goals), CRNRS (corners), PLAYR (players)."
+        },
+        "marketQuery": {
+            "title": "Market name contains",
+            "type": "string",
+            "editor": "textfield",
+            "description": "Events mode: keep only markets whose name contains this text, e.g. 'Over/Under', 'Hándicap', 'Ambos Equipos'."
+        },
+        "loadCollapsed": {
+            "title": "Load on-demand markets",
+            "type": "boolean",
+            "default": false,
+            "description": "Events mode: also fetch markets the site loads on click (e.g. correct score), up to 10 per event."
+        },
+        "maxMarketsPerEvent": {
+            "title": "Max markets per event",
+            "type": "integer",
+            "editor": "number",
+            "default": 60,
+            "minimum": 1,
+            "maximum": 300,
+            "description": "Events mode: cap on markets exported per match."
+        },
+        "searchQuery": {
+            "title": "Search team or player",
+            "type": "string",
+            "editor": "textfield",
+            "description": "Search mode: team, player or competition name, e.g. 'América', 'Chivas', 'Cowboys', 'Canelo'."
+        },
+        "maxRows": {
+            "title": "Max rows",
+            "type": "integer",
+            "editor": "number",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 20000,
+            "description": "Maximum dataset rows (outcomes); each row is one charged odds-row event."
+        },
+        "proxyConfiguration": {
+            "title": "Proxy",
+            "type": "object",
+            "editor": "proxy",
+            "prefill": {
+                "useApifyProxy": false
+            },
+            "description": "Optional. Leave empty for direct requests. Use Apify residential proxy (country MX) only if Caliente's bot protection blocks the datacenter IP. Also applies to the Standby MCP server."
+        }
+    },
+    "required": []
+}
