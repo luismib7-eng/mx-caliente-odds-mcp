@@ -54,7 +54,7 @@ overspend. Batch runs stop cleanly at the limit.
 Streamable HTTP endpoint; authenticate with your Apify API token as a Bearer token.
 
 ```
-https://<username>--mexico-caliente-odds-mcp.apify.actor/mcp
+https://mibaowlaw--mexico-caliente-odds-mcp.apify.actor/mcp
 ```
 
 **Claude Desktop / Claude Code / Cursor** (`mcpServers` config):
@@ -64,7 +64,7 @@ https://<username>--mexico-caliente-odds-mcp.apify.actor/mcp
   "mcpServers": {
     "caliente-odds": {
       "type": "http",
-      "url": "https://<username>--mexico-caliente-odds-mcp.apify.actor/mcp",
+      "url": "https://mibaowlaw--mexico-caliente-odds-mcp.apify.actor/mcp",
       "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
     }
   }
@@ -75,7 +75,7 @@ https://<username>--mexico-caliente-odds-mcp.apify.actor/mcp
 
 ```bash
 claude mcp add --transport http caliente-odds \
-  https://<username>--mexico-caliente-odds-mcp.apify.actor/mcp \
+  https://mibaowlaw--mexico-caliente-odds-mcp.apify.actor/mcp \
   --header "Authorization: Bearer $APIFY_TOKEN"
 ```
 
@@ -85,7 +85,7 @@ claude mcp add --transport http caliente-odds \
 from fastmcp import Client
 from fastmcp.client.auth import BearerAuth
 
-async with Client("https://<username>--mexico-caliente-odds-mcp.apify.actor/mcp", auth=BearerAuth(APIFY_TOKEN)) as c:
+async with Client("https://mibaowlaw--mexico-caliente-odds-mcp.apify.actor/mcp", auth=BearerAuth(APIFY_TOKEN)) as c:
     r = await c.call_tool("get_competition_odds", {"competition": "NFL", "limit": 5})
     print(r.structured_content)
 ```
